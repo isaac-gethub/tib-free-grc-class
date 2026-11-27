@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Live GRC Class</title>
+<meta name="description" content="Free 60-minute live class: watch a real SAP GRC access risk analysis, find a real SoD conflict, and learn how people move into GRC roles. Saturday 12 December, 4 PM Lagos.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, practical, plain English — a trainer inviting you into the room
+   IDEA: the GRC risk-analysis result screen you will watch being read live
+   PICTURE: a large SAP GRC result panel with one critical SoD conflict highlighted
+   COLOUR and TYPE: TIB navy field, TIB blue accent, one red flag for the risk; Inter throughout
+   LAYOUT: navy hero with event facts + result panel, then agenda, who it's for, form, FAQ */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0b1424);--ink:light-dark(#0e1a2b,#e8eef8);--soft:light-dark(#4b5a70,#a9b6ca);
+  --line:light-dark(#dbe3ee,#22324c);--card:light-dark(#f4f7fb,#111d33);
+  --navy:#0b1f3f;--navy2:#0f2a55;--blue:#2f6bff;--blue2:#5b8cff;--red:#e5484d;--gold:#f5c542}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,Segoe UI,Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{background:var(--navy);color:#fff;padding:14px max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.2px}
+.logo b{background:var(--blue);border-radius:7px;padding:4px 8px;font-size:14px}
+.navcta{background:#fff;color:var(--navy);text-decoration:none;font-weight:700;padding:10px 16px;border-radius:999px;font-size:14px}
+.hero{background:radial-gradient(1200px 500px at 80% 0%,#1b3d7a 0%,transparent 60%),var(--navy);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.tag{display:inline-block;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);padding:6px 12px;border-radius:999px;font-size:14px;font-weight:600}
+h1{font-size:clamp(32px,4.6vw,52px);line-height:1.05;margin:16px 0 14px;text-wrap:balance;font-weight:800}
+.lead{font-size:17px;color:#c9d6ee;max-width:34em;margin:0 0 22px}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 26px;padding:0;list-style:none}
+.facts li{background:rgba(255,255,255,.08);border-radius:10px;padding:10px 14px;font-size:15px}
+.facts strong{display:block;font-size:13px;color:#9fb3d6;font-weight:600}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:12px;border:0;background:var(--blue);color:#fff;font:700 16px Inter,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--blue2)}.btn:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.note{font-size:14px;color:#9fb3d6;margin-top:12px}
+/* result panel */
+.panel{background:#fff;color:#0e1a2b;border-radius:16px;box-shadow:0 30px 60px rgba(0,0,0,.35);overflow:hidden;transform:perspective(1400px) rotateY(-4deg);animation:rise .9s ease-out both}
+@keyframes rise{from{opacity:0;transform:perspective(1400px) rotateY(-4deg) translateY(18px)}}
+@media(prefers-reduced-motion:reduce){.panel{animation:none}}
+.ph{background:#e8edf5;padding:10px 14px;font-size:13px;font-weight:700;display:flex;justify-content:space-between;gap:8px}
+.ph span{color:#4b5a70;font-weight:500}
+.rt{width:100%;border-collapse:collapse;font-size:13px}
+.rt th{text-align:left;color:#4b5a70;font-weight:600;padding:9px 12px;border-bottom:1px solid #dbe3ee;white-space:nowrap}
+.rt td{padding:10px 12px;border-bottom:1px solid #eef2f7}
+.rt tr.hot td{background:#fff1f1}
+.lvl{font-weight:700}.crit{color:var(--red)}.high{color:#c2690a}.med{color:#4b5a70}
+.call{display:flex;gap:12px;align-items:flex-start;padding:14px;background:#fff7e0;border-top:1px solid #f3df9b;font-size:14px}
+.call b{flex:none;background:var(--red);color:#fff;border-radius:8px;padding:3px 8px;font-size:12px}
+.cap{font-size:12px;color:#9fb3d6;margin-top:10px;text-align:center}
+/* sections */
+h2{font-size:clamp(26px,3vw,34px);line-height:1.1;margin:0 0 10px;text-wrap:balance}
+.sub{color:var(--soft);margin:0 0 26px;max-width:40em}
+.agenda{list-style:none;margin:0;padding:0;display:grid;gap:2px;max-width:820px}
+.agenda li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.agenda time{font-weight:800;color:var(--blue);white-space:nowrap}
+.agenda h3{margin:0 0 4px;font-size:17px}.agenda p{margin:0;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card h3{margin:0 0 6px;font-size:17px}.card p{margin:0;color:var(--soft);font-size:15px}
+.alt{background:var(--card)}
+/* form */
+.reg .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+form{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,28px);display:grid;gap:14px}
+label{display:grid;gap:6px;font-weight:600;font-size:14px}
+input,select{font:16px Inter,sans-serif;min-height:48px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.err{color:var(--red);font-size:14px;min-height:1.2em;margin:0}
+.small{font-size:13px;color:var(--soft);margin:0}
+.done{display:none;border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,28px);background:var(--bg)}
+.done h3{margin:0 0 8px;font-size:22px}.done .btn{margin:8px 8px 0 0}
+.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.ghost:hover{background:var(--card)}
+details{border-bottom:1px solid var(--line);padding:14px 0;max-width:820px}
+summary{font-weight:700;cursor:pointer;min-height:28px}details p{color:var(--soft);margin:10px 0 0}
+footer{background:var(--navy);color:#9fb3d6;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:860px){.hero .wrap,.reg .wrap{grid-template-columns:minmax(0,1fr)}.panel{transform:none}}
+@media(max-width:600px){.row2{grid-template-columns:minmax(0,1fr)}.agenda li{grid-template-columns:minmax(0,1fr);gap:4px}.rt .hide{display:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><div class="logo"><b>TIB</b> TIB Systems</div><a class="navcta" href="#register">Save my free seat</a></div></nav>
+
+<header class="hero band"><div class="wrap">
+  <div>
+    <span class="tag">Free live class · 60 minutes · Online</span>
+    <h1>Run a real SAP GRC risk analysis with us, live</h1>
+    <p class="lead">Watch a trainer run an access risk analysis in a live SAP system, find a real segregation-of-duties conflict, and decide how to fix it. Then try spotting the problem yourself.</p>
+    <ul class="facts">
+      <li><strong>Date</strong>Saturday 12 December 2026</li>
+      <li><strong>Time</strong>4 PM Lagos · 3 PM London · 10 AM New York</li>
+      <li><strong>Where</strong>Microsoft Teams</li>
+    </ul>
+    <a class="btn" href="#register">Save my free seat →</a>
+    <p class="note">Free. No SAP access needed. Join from your phone or laptop.</p>
+  </div>
+  <div>
+    <div class="panel" aria-label="Example of an SAP GRC risk analysis result">
+      <div class="ph">Access Risk Analysis · Result <span>User level · Summary</span></div>
+      <table class="rt">
+        <thead><tr><th>Risk ID</th><th>What it means</th><th>Level</th><th class="hide">User</th></tr></thead>
+        <tbody>
+          <tr class="hot"><td>P001</td><td>Maintain vendor + pay vendor</td><td class="lvl crit">Critical</td><td class="hide">AOKAFOR</td></tr>
+          <tr><td>P004</td><td>Create PO + approve PO</td><td class="lvl high">High</td><td class="hide">JMENSAH</td></tr>
+          <tr><td>F012</td><td>Post invoice + change bank details</td><td class="lvl high">High</td><td class="hide">TBELLO</td></tr>
+          <tr><td>S003</td><td>Maintain users + assign roles</td><td class="lvl med">Medium</td><td class="hide">TMUSA</td></tr>
+        </tbody>
+      </table>
+      <div class="call"><b>Open risk</b><span>One person can create a vendor and pay it, with no mitigating control. Remove the access or add a control? We'll decide it live.</span></div>
+    </div>
+    <p class="cap">Illustration with example data. The class uses a live SAP system.</p>
+  </div>
+</div></header>
+
+<section class="band"><div class="wrap">
+  <h2>What happens in the hour</h2>
+  <p class="sub">No slides full of theory. You watch the work being done, the way GRC and audit teams do it on real projects.</p>
+  <ol class="agenda">
+    <li><time>10 min</time><div><h3>What GRC Access Control is, and why companies pay for it</h3><p>Risk, segregation of duties and access, in plain English.</p></div></li>
+    <li><time>25 min</time><div><h3>Live in SAP: run and read a risk analysis</h3><p>Pick the users, run the report, read each risk line, open a critical conflict and see exactly which roles cause it.</p></div></li>
+    <li><time>10 min</time><div><h3>Your turn: spot the problem</h3><p>A short exercise on a real control test. Find what went wrong before we show the answer.</p></div></li>
+    <li><time>10 min</time><div><h3>How people get into GRC and controls roles</h3><p>The skills employers look for, and how to show you can do the work.</p></div></li>
+    <li><time>5 min</time><div><h3>Your questions</h3><p>Ask anything about GRC, SAP controls or our courses.</p></div></li>
+  </ol>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <h2>Who it's for</h2>
+  <p class="sub">You don't need an IT background. Most people who join us come from finance, audit or business roles.</p>
+  <div class="grid">
+    <div class="card"><h3>Auditors and accountants</h3><p>External, internal and IT audit staff who want to understand what SAP access findings really mean.</p></div>
+    <div class="card"><h3>SAP users and consultants</h3><p>People working in SAP who want to move into security, GRC or controls work.</p></div>
+    <div class="card"><h3>Risk and compliance teams</h3><p>Anyone who reviews access, SoD or SOX controls and wants to see how the testing is done.</p></div>
+    <div class="card"><h3>Graduates and career changers</h3><p>People looking for a practical way into a growing field.</p></div>
+  </div>
+</div></section>
+
+<section class="band reg" id="register"><div class="wrap">
+  <div>
+    <h2>Save your free seat</h2>
+    <p class="sub">We'll send you the Teams link, a reminder the day before and an hour before, and a free practice exercise you can try before the class.</p>
+    <div class="card"><h3>Your trainer</h3><p>Blessing Arichoke, SAP Trainer at TIB Systems, presents the class live. The TIB Systems team joins to answer questions.</p></div>
+    <p class="small" style="margin-top:14px">Seats are limited so everyone can take part in the exercise.</p>
+  </div>
+  <div>
+    <form id="f" novalidate>
+      <label>Full name<input id="name" autocomplete="name" required></label>
+      <label>Email<input id="email" type="email" autocomplete="email" required></label>
+      <div class="row2">
+        <label>WhatsApp number<input id="phone" type="tel" autocomplete="tel" placeholder="+234 …" required></label>
+        <label>Country<select id="country" required>
+          <option value="">Choose…</option><option>Nigeria</option><option>Ghana</option><option>Kenya</option><option>South Africa</option><option>United Kingdom</option><option>United States</option><option>Canada</option><option>Other</option>
+        </select></label>
+      </div>
+      <label>What do you do now?<select id="role" required>
+        <option value="">Choose…</option><option>Auditor / accountant</option><option>IT audit / risk / compliance</option><option>SAP user or consultant</option><option>IT (non-SAP)</option><option>Student / graduate</option><option>Looking for a job</option><option>Other</option>
+      </select></label>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn" type="submit">Save my free seat</button>
+      <p class="small">We use your details only to send you the class link and reminders. You can opt out any time.</p>
+    </form>
+    <div class="done" id="done" aria-live="polite">
+      <h3>You're in, <span id="dn"></span>.</h3>
+      <p>One last step: tap below to confirm on WhatsApp. That's where we send the Teams link and reminders.</p>
+      <a class="btn" id="wa" href="#" target="_blank" rel="noopener">Confirm on WhatsApp</a>
+      <a class="btn ghost" id="cal" href="#" target="_blank" rel="noopener">Add to Google Calendar</a>
+      <p class="small" style="margin-top:14px">Saturday 12 December 2026 · 4 PM Lagos · 3 PM London · 10 AM New York</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <h2>Questions</h2>
+  <details><summary>Is it really free?</summary><p>Yes. The class is free and there is nothing to pay to attend.</p></details>
+  <details><summary>Do I need SAP access or software?</summary><p>No. You watch the live system on screen. You only need Microsoft Teams, which works in your browser or on your phone.</p></details>
+  <details><summary>I've never worked in IT. Will I follow?</summary><p>Yes. We explain everything in plain English, and most of our learners come from finance and audit, not IT.</p></details>
+  <details><summary>What if I can't make the time?</summary><p>Register anyway. We'll send you the practice exercise and tell you about the next free class.</p></details>
+  <details><summary>Will you try to sell me a course?</summary><p>At the end we'll tell you about our courses for anyone who wants to go further. There's no pressure, and the class is useful on its own.</p></details>
+</div></section>
+
+<footer class="band"><div class="wrap"><span>© 2026 TIB Systems · Practical SAP GRC and Controls training</span><span><a href="https://www.tib-systems.com">tib-systems.com</a> · admin@tib-systems.com</span></div></footer>
+
+<script>
+{
+  /* ===== SETTINGS: change these before going live ===== */
+  const WA_NUMBER = '2348030608512';          // WhatsApp number that receives registrations (international format, no +)
+  const ENDPOINT  = '';                        // Optional: URL that saves registrations (Supabase function, Google Apps Script, Zapier webhook). Leave empty to use WhatsApp only.
+  const EVENT = 'Free Live GRC Class – Sat 12 Dec 2026, 4 PM Lagos';
+  /* ===================================================== */
+
+  const src = (new URLSearchParams(location.search).get('src') || 'direct').slice(0, 40);
+  const $ = id => document.getElementById(id);
+  const f = $('f');
+  const cal = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
+    + '&text=' + encodeURIComponent('Free Live SAP GRC Class – TIB Systems')
+    + '&dates=20261212T150000Z/20261212T160000Z'
+    + '&details=' + encodeURIComponent('Run a real SAP GRC risk analysis, live. The Teams link will be sent to you on WhatsApp and email.');
+
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    const d = {
+      name: $('name').value.trim(), email: $('email').value.trim(), phone: $('phone').value.trim(),
+      country: $('country').value, role: $('role').value, source: src, event: EVENT, at: new Date().toISOString()
+    };
+    const err = $('err');
+    if (!d.name || !d.email || !d.phone || !d.country || !d.role) { err.textContent = 'Please fill in every field.'; return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) { err.textContent = 'Please check your email address.'; return; }
+    if (d.phone.replace(/\D/g, '').length < 8) { err.textContent = 'Please check your WhatsApp number.'; return; }
+    err.textContent = '';
+    if (ENDPOINT) {
+      try { await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) }); } catch (x) {}
+    }
+    const msg = `Hello TIB Systems, please register me for the ${EVENT}.\n\nName: ${d.name}\nEmail: ${d.email}\nWhatsApp: ${d.phone}\nCountry: ${d.country}\nRole: ${d.role}\nHeard via: ${d.source}`;
+    $('wa').href = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg);
+    $('cal').href = cal;
+    $('dn').textContent = d.name.split(' ')[0];
+    f.style.display = 'none';
+    $('done').style.display = 'block';
+    $('done').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+}
+</script>
+</body>
+</html>
